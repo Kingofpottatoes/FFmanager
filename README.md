@@ -2,7 +2,11 @@
 
 This is a useful extension to reopen your Firefox windows smoothly, save themes and (if you want to) open them with a QML component integrated into the Caelestia shell.
 
-![Screenshot](...)  <!-- popup + Caelestia widget, a GIF is even better -->
+
+
+https://github.com/user-attachments/assets/8566603d-4f7d-40b9-9bf7-08e63b1df888
+
+
 
 **▶ [Download the signed extension (.xpi)](https://addons.mozilla.org/firefox/downloads/file/5446204/85e87d1fd5374c718e2f-1.0.4.xpi)**
 
