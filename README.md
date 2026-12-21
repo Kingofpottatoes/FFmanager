@@ -34,7 +34,7 @@ Without the native host, the extension is useless, so please install it.
 
 **▶ [Download the signed extension (.xpi)](https://addons.mozilla.org/firefox/downloads/file/5446204/85e87d1fd5374c718e2f-1.0.4.xpi)**
 
-and accept the instalation prompt
+Open it in Firefox and accept the installation prompt.
 
 ### 3. Caelestia widget (optional)
 ```
