@@ -19,11 +19,16 @@ async function init(){
 }
 
 async function onSubmit(event){
+    event.preventDefault()
     if (windowId === null) {return} //should never happen but, you never know
     event.preventDefault();
     const name = input.value.trim() || current_name || "Unnamed";
-    if (name.length===0){
-        status.textContent = "Theme name cannot be empty"
+    if (name==="Unnamed"){
+        status.textContent = "Please enter a name"
+        return
+    }
+    if (!/^[\w-]+$/.test(name)){
+        status.textContent = "Only letters, digits, - and _ are allowed"
         return
     }
     status.textContent = ""
