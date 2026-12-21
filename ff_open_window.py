@@ -1,14 +1,6 @@
-import subprocess
+
 import sys
 import json
-from urllib.parse import urlencode
-from core.hyprland import (
-    first_unoccupied,
-    occupied_ws,
-    window_addresses,
-    get_new_window_address,
-    move_window
-)
 
 from core.themes import (
     is_valid_name,
@@ -18,36 +10,21 @@ from core.themes import (
     create_theme_file,
     THEMES_FOLDER
 )
-def build_marker(name,urls):
-    marked_url="about:blank#ffmanager&"+urlencode([("theme",name)]+[("url",urls[i]) for i in range(len(urls))])
-    return marked_url
-def launch_firefox(url):
-    subprocess.Popen(["firefox","--new-window",url],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
-
-
-
-def open_new_window(themes_path,name="",supplementary_urls=None,workspace_destination=None,special=True):
-    if supplementary_urls==None:
-        supplementary_urls=[]
-    if workspace_destination==None:
-        target_ws="special:"+str(first_unoccupied(1,occupied_ws(True),99))
-    elif special :
-        target_ws="special:"+workspace_destination
-    else:
-        target_ws=workspace_destination
-    currents_windows=window_addresses()
-    if name!="":
-        marker=build_marker(name,supplementary_urls)
-    else:
-        marker=build_marker("Unnamed",supplementary_urls)
-    launch_firefox(marker)
-    address_firefox=get_new_window_address(currents_windows,5)
-    move_window(address_firefox[0],target_ws)
-
+from core.windows import (
+    open_new_window
+)
 
 
 def help():
-    return "utulisations:\n python ff_window.py --theme-name NOM_THEME --urls URL1 URL2 URL3... --wokspace WORKSPACE_DESTINATION \n python ff_window.py --list \n python ff_window.py --list-theme-urls THEME_NAME"
+    return """usage:
+    python3 ff_open_window.py [--theme-name NAME] [--urls URL1 URL2 ...] [--workspace WS [--special]]
+    python3 ff_open_window.py --create-theme --theme-name NAME --urls URL1 URL2 ...
+    python3 ff_open_window.py --delete --theme-name NAME
+    python3 ff_open_window.py --list 
+    python3 ff_open_window.py --list-theme-tabs THEME_NAME
+    
+    Without --workspace the window opens in the first unoccupied special workspace
+    """
 
 def main():
     themes_path=THEMES_FOLDER
